@@ -1,0 +1,412 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  color: #1e293b;
+}
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  height: 56px;
+  background: #0d1b3e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.logo-mark {
+  color: #22d3ee;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.mode-btn {
+  background: #172a59;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mode-btn.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #3b82f6;
+}
+
+.top-meta {
+  display: flex;
+  gap: 8px;
+}
+
+.pill {
+  background: #172a59;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+/* Main Workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: 210px 1fr 290px;
+  gap: 14px;
+  padding: 14px;
+  align-items: start;
+}
+
+/* Left Sidebar */
+.sidebar {
+  background: #0f2048;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.sport-group {
+  margin-bottom: 10px;
+}
+
+.sport-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #e2e8f0;
+  border: none;
+  padding: 9px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sport-btn:hover,
+.sport-btn.active {
+  background: #1d3a78;
+  color: #fff;
+}
+
+.league-list {
+  padding-left: 10px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.league-item {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.league-item:hover,
+.league-item.active {
+  background: #162c5c;
+  color: #fff;
+}
+
+.badge-count {
+  background: #ea580c;
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* Center Matches Grid */
+.matches-panel {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid #dbe3ee;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+#match-count {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.match-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f8fafc;
+}
+
+.teams-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.team-box {
+  text-align: center;
+  flex: 1;
+}
+
+.team-code {
+  font-weight: 800;
+  font-size: 13px;
+  display: block;
+}
+
+.team-sub {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.live-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ea580c;
+  white-space: nowrap;
+}
+
+.market-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.market-line .link-txt {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.odds-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.odd-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.odd-btn:hover {
+  border-color: #2563eb;
+}
+
+.odd-btn.selected {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.odd-val {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.odd-lbl {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* Right Bet Slip */
+.betslip {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #dbe3ee;
+  overflow: hidden;
+  position: sticky;
+  top: 14px;
+}
+
+.betslip-header {
+  background: #0d1b3e;
+  color: #fff;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.clear-btn {
+  background: #1e3263;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.slip-type-bar {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.slip-type {
+  width: 100%;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slip-items {
+  padding: 10px 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.slip-card {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.slip-match {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.slip-market {
+  font-size: 11px;
+  color: #64748b;
+  margin: 2px 0;
+}
+
+.slip-pick {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.remove-x {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.empty-slip {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  padding: 20px 8px;
+}
+
+.slip-footer {
+  border-top: 1px solid #e2e8f0;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+
+.slip-summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.place-btn {
+  width: 100%;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .matches-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .betslip {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+  }
