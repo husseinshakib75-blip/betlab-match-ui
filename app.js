@@ -1,59 +1,67 @@
 const sportsData = {
   Football: {
-    leagues: [
-      { name: "All Football", count: 8 },
-      { name: "Premier League", count: 4 },
-      { name: "La Liga", count: 2 },
-      { name: "Champions League", count: 2 }
-    ],
+    leagues: ["All Football", "Premier League", "La Liga", "Champions League"],
     matches: [
-      { id: "m1", league: "Premier League", mode: "LIVE", homeCode: "CRP", homeName: "Crystal Palace", awayCode: "BIC", awayName: "Brighton", time: "Live Now", odd1: "+220", odd2: "+125" },
-      { id: "m2", league: "Premier League", mode: "LIVE", homeCode: "BRN", homeName: "Burnley", awayCode: "TOH", awayName: "Tottenham", time: "Live Now", odd1: "+110", odd2: "-125" },
-      { id: "m3", league: "Premier League", mode: "LIVE", homeCode: "CHL", homeName: "Chelsea", awayCode: "LIV", awayName: "Liverpool", time: "Live Now", odd1: "+225", odd2: "+105" },
-      { id: "m4", league: "La Liga", mode: "LIVE", homeCode: "GIR", homeName: "Girona", awayCode: "ATM", awayName: "Atletico", time: "Live Now", odd1: "-143", odd2: "+100" },
-      { id: "m5", league: "Premier League", mode: "LIVE", homeCode: "OSA", homeName: "Osasuna", awayCode: "CRP", awayName: "Crystal Palace", time: "Live Now", odd1: "-110", odd2: "-222" },
-      { id: "m6", league: "Champions League", mode: "LIVE", homeCode: "TOH", homeName: "Tottenham", awayCode: "ARS", awayName: "Arsenal", time: "Live Now", odd1: "-120", odd2: "+105" },
-      { id: "m7", league: "La Liga", mode: "UPCOMING", homeCode: "RMA", homeName: "Real Madrid", awayCode: "BAR", awayName: "Barcelona", time: "Today 20:00", odd1: "+115", odd2: "+180" },
-      { id: "m8", league: "Champions League", mode: "UPCOMING", homeCode: "MCI", homeName: "Man City", awayCode: "INT", awayName: "Inter Milan", time: "Tomorrow 01:00", odd1: "-150", odd2: "+240" }
+      { id: "f1", type: "sport", league: "Premier League", homeCode: "CRP", homeName: "Crystal Palace", awayCode: "BIC", awayName: "Brighton", score: "1 - 0", minute: "34'", odds: [{ label: "CRP", val: 2.10 }, { label: "DRAW", val: 3.20 }, { label: "BIC", val: 2.80 }] },
+      { id: "f2", type: "sport", league: "Premier League", homeCode: "CHL", homeName: "Chelsea", awayCode: "LIV", awayName: "Liverpool", score: "2 - 2", minute: "67'", odds: [{ label: "CHL", val: 2.40 }, { label: "DRAW", val: 3.10 }, { label: "LIV", val: 2.35 }] },
+      { id: "f3", type: "sport", league: "La Liga", homeCode: "RMA", homeName: "Real Madrid", awayCode: "BAR", awayName: "Barcelona", score: "1 - 1", minute: "52'", odds: [{ label: "RMA", val: 2.05 }, { label: "DRAW", val: 3.30 }, { label: "BAR", val: 2.95 }] },
+      { id: "f4", type: "sport", league: "Champions League", homeCode: "MCI", homeName: "Man City", awayCode: "INT", awayName: "Inter Milan", score: "3 - 1", minute: "78'", odds: [{ label: "MCI", val: 1.45 }, { label: "DRAW", val: 4.20 }, { label: "INT", val: 6.50 }] }
     ]
   },
   Cricket: {
-    leagues: [
-      { name: "All Cricket", count: 2 },
-      { name: "International", count: 2 }
-    ],
+    leagues: ["All Cricket", "International", "BPL"],
     matches: [
-      { id: "c1", league: "International", mode: "LIVE", homeCode: "BAN", homeName: "Bangladesh", awayCode: "IND", awayName: "India", time: "Live Now", odd1: "+140", odd2: "-160" },
-      { id: "c2", league: "International", mode: "UPCOMING", homeCode: "AUS", homeName: "Australia", awayCode: "PAK", awayName: "Pakistan", time: "Tomorrow 14:30", odd1: "-190", odd2: "+155" }
+      { id: "c1", type: "sport", league: "International", homeCode: "BAN", homeName: "Bangladesh", awayCode: "IND", awayName: "India", score: "152/4 (17.2)", minute: "LIVE", odds: [{ label: "BAN", val: 2.25 }, { label: "IND", val: 1.65 }] },
+      { id: "c2", type: "sport", league: "International", homeCode: "AUS", homeName: "Australia", awayCode: "PAK", awayName: "Pakistan", score: "188/6 (20.0)", minute: "BREAK", odds: [{ label: "AUS", val: 1.75 }, { label: "PAK", val: 2.10 }] },
+      { id: "c3", type: "sport", league: "BPL", homeCode: "COM", homeName: "Comilla", awayCode: "RAN", awayName: "Rangpur", score: "94/2 (11.0)", minute: "LIVE", odds: [{ label: "COM", val: 1.85 }, { label: "RAN", val: 1.95 }] }
     ]
   },
-  Basketball: {
-    leagues: [
-      { name: "All Basketball", count: 2 },
-      { name: "NBA", count: 2 }
-    ],
+  "Mini Games": {
+    leagues: ["All Mini Games", "Dice Roll", "Coin Flip"],
     matches: [
-      { id: "b1", league: "NBA", mode: "LIVE", homeCode: "LAL", homeName: "Lakers", awayCode: "CHI", awayName: "Bulls", time: "Live Now", odd1: "-130", odd2: "+110" },
-      { id: "b2", league: "NBA", mode: "UPCOMING", homeCode: "BOS", homeName: "Celtics", awayCode: "MIA", awayName: "Heat", time: "Today 23:30", odd1: "-175", odd2: "+140" }
+      {
+        id: "g1",
+        type: "dice",
+        league: "Dice Roll",
+        homeCode: "1–3",
+        homeName: "Low Roll",
+        awayCode: "4–6",
+        awayName: "High Roll",
+        score: "🎲 1–6",
+        minute: "INSTANT",
+        odds: [
+          { label: "LOW (1-3)", val: 1.90 },
+          { label: "LUCKY 6", val: 5.00 },
+          { label: "HIGH (4-6)", val: 1.90 }
+        ]
+      },
+      {
+        id: "g2",
+        type: "coin",
+        league: "Coin Flip",
+        homeCode: "HEAD",
+        homeName: "Heads",
+        awayCode: "TAIL",
+        awayName: "Tails",
+        score: "🪙 H / T",
+        minute: "INSTANT",
+        odds: [
+          { label: "HEADS", val: 1.95 },
+          { label: "TAILS", val: 1.95 }
+        ]
+      }
     ]
   }
 };
 
 let activeSport = "Football";
 let activeLeague = "All Football";
-let activeMode = "LIVE";
+let balance = 500;
 let slip = [];
-
-function setMode(mode) {
-  activeMode = mode;
-  document.getElementById("tab-live").classList.toggle("active", mode === "LIVE");
-  document.getElementById("tab-upcoming").classList.toggle("active", mode === "UPCOMING");
-  renderMatches();
-}
 
 function selectSport(sport) {
   activeSport = sport;
-  activeLeague = sportsData[sport].leagues[0].name;
+  activeLeague = sportsData[sport].leagues[0];
   renderSidebar();
   renderMatches();
 }
@@ -64,6 +72,12 @@ function selectLeague(leagueName) {
   renderMatches();
 }
 
+function getLeagueCount(sport, leagueName) {
+  const list = sportsData[sport].matches;
+  if (leagueName.startsWith("All ")) return list.length;
+  return list.filter((m) => m.league === leagueName).length;
+}
+
 function renderSidebar() {
   const container = document.getElementById("sport-list");
   container.innerHTML = Object.keys(sportsData)
@@ -72,13 +86,14 @@ function renderSidebar() {
       const leaguesHtml = isSportActive
         ? `<div class="league-list">
             ${sportsData[sport].leagues
-              .map(
-                (lg) => `
-                <div class="league-item ${lg.name === activeLeague ? "active" : ""}" onclick="selectLeague('${lg.name}')">
-                  <span>${lg.name}</span>
-                  <span class="badge-count">${lg.count}</span>
-                </div>`
-              )
+              .map((lg) => {
+                const count = getLeagueCount(sport, lg);
+                return `
+                  <div class="league-item ${lg === activeLeague ? "active" : ""}" onclick="selectLeague('${lg}')">
+                    <span>${lg}</span>
+                    <span class="badge-count">${count}</span>
+                  </div>`;
+              })
               .join("")}
           </div>`
         : "";
@@ -98,27 +113,28 @@ function renderSidebar() {
 function renderMatches() {
   const grid = document.getElementById("matches-grid");
   const allMatches = sportsData[activeSport].matches;
+  const filtered = allMatches.filter((m) => activeLeague.startsWith("All ") || m.league === activeLeague);
 
-  const filtered = allMatches.filter((m) => {
-    const modeOk = m.mode === activeMode;
-    const leagueOk = activeLeague.startsWith("All ") || m.league === activeLeague;
-    return modeOk && leagueOk;
-  });
-
-  document.getElementById("active-title").textContent = `${activeSport} — ${activeLeague} (${activeMode})`;
-  document.getElementById("match-count").textContent = `${filtered.length} matches`;
-
-  if (!filtered.length) {
-    grid.innerHTML = `<p style="color:#64748b;font-size:13px;">No ${activeMode.toLowerCase()} matches in this filter.</p>`;
-    return;
-  }
+  document.getElementById("active-title").textContent = `${activeSport} — ${activeLeague}`;
+  document.getElementById("match-count").textContent =
+    activeSport === "Mini Games" ? `● ${filtered.length} Instant Games` : `● ${filtered.length} Live Matches`;
 
   grid.innerHTML = filtered
     .map((m) => {
-      const pick1Key = `${m.id}-1`;
-      const pick2Key = `${m.id}-2`;
-      const isPick1 = slip.some((item) => item.key === pick1Key);
-      const isPick2 = slip.some((item) => item.key === pick2Key);
+      const colClass = m.odds.length === 2 ? "odds-row two-col" : "odds-row";
+      const oddsButtons = m.odds
+        .map((odd, idx) => {
+          const key = `${m.id}-${idx}`;
+          const isSelected = slip.some((item) => item.key === key);
+          return `
+            <button class="odd-btn ${isSelected ? "selected" : ""}" onclick="togglePick('${m.id}', '${key}', '${odd.label}', ${odd.val})">
+              <span class="odd-val">${odd.val.toFixed(2)}</span>
+              <span class="odd-lbl">${odd.label}</span>
+            </button>`;
+        })
+        .join("");
+
+      const marketText = m.type === "sport" ? "Match Winner" : "Quick Game";
 
       return `
         <div class="match-card">
@@ -127,7 +143,10 @@ function renderMatches() {
               <span class="team-code">${m.homeCode}</span>
               <span class="team-sub">${m.homeName}</span>
             </div>
-            <span class="live-tag">● ${m.time}</span>
+            <div class="score-center">
+              <span class="live-score">${m.score}</span>
+              <span class="live-tag">● ${m.minute}</span>
+            </div>
             <div class="team-box">
               <span class="team-code">${m.awayCode}</span>
               <span class="team-sub">${m.awayName}</span>
@@ -135,19 +154,12 @@ function renderMatches() {
           </div>
 
           <div class="market-line">
-            <span>Full Time Result</span>
-            <span class="link-txt">Markets</span>
+            <span>${marketText}</span>
+            <span>${m.league}</span>
           </div>
 
-          <div class="odds-row">
-            <button class="odd-btn ${isPick1 ? "selected" : ""}" onclick="togglePick('${m.id}', '${pick1Key}', '${m.homeCode}', '${m.odd1}')">
-              <span class="odd-val">${m.odd1}</span>
-              <span class="odd-lbl">${m.homeCode}</span>
-            </button>
-            <button class="odd-btn ${isPick2 ? "selected" : ""}" onclick="togglePick('${m.id}', '${pick2Key}', '${m.awayCode}', '${m.odd2}')">
-              <span class="odd-val">${m.odd2}</span>
-              <span class="odd-lbl">${m.awayCode}</span>
-            </button>
+          <div class="${colClass}">
+            ${oddsButtons}
           </div>
         </div>`;
     })
@@ -167,14 +179,13 @@ function togglePick(matchId, key, pickLabel, oddVal) {
   if (existingIndex > -1) {
     slip.splice(existingIndex, 1);
   } else {
-    // Remove previous pick from the same match so one match = one pick
     slip = slip.filter((item) => item.matchId !== matchId);
     const match = findMatchById(matchId);
     slip.push({
       key,
       matchId,
+      matchType: match.type,
       matchTitle: `${match.homeName} vs ${match.awayName}`,
-      market: "Full Time Result",
       pickLabel,
       oddVal
     });
@@ -196,20 +207,17 @@ function clearSlip() {
   renderSlip();
 }
 
-function placeDemoSlip() {
-  if (!slip.length) {
-    alert("আগে অন্তত একটি ম্যাচ/অডস সিলেক্ট করুন।");
-    return;
-  }
-  alert(`Demo Slip Ready! Total Singles: ${slip.length}`);
-}
-
 function renderSlip() {
   const container = document.getElementById("slip-items");
-  document.getElementById("slip-count").textContent = slip.length;
+  const stakeInput = parseFloat(document.getElementById("stake-input").value) || 0;
+  const totalStake = slip.length * stakeInput;
+  const totalReturn = slip.reduce((sum, item) => sum + stakeInput * item.oddVal, 0);
+
+  document.getElementById("total-stake").textContent = `${totalStake.toFixed(0)} ৳`;
+  document.getElementById("total-return").textContent = `${totalReturn.toFixed(2)} ৳`;
 
   if (!slip.length) {
-    container.innerHTML = `<div class="empty-slip">কোনো অডস সিলেক্ট করা হয়নি। ম্যাচ কার্ডের অডস বাটনে ক্লিক করুন।</div>`;
+    container.innerHTML = `<div class="empty-slip">কোনো ম্যাচ বা গেম সিলেক্ট করা হয়নি। অডস বাটনে চাপ দিন।</div>`;
     return;
   }
 
@@ -219,11 +227,79 @@ function renderSlip() {
       <div class="slip-card">
         <button class="remove-x" onclick="removeSlipItem('${item.key}')">✕</button>
         <div class="slip-match">${item.matchTitle}</div>
-        <div class="slip-market">${item.market}</div>
-        <div class="slip-pick">${item.pickLabel} (${item.oddVal})</div>
+        <div class="slip-pick">${item.pickLabel} @ ${item.oddVal.toFixed(2)}</div>
       </div>`
     )
     .join("");
+}
+
+function evaluateGamePick(item, stake) {
+  if (item.matchType === "dice") {
+    const roll = Math.floor(Math.random() * 6) + 1;
+    let won = false;
+    if (item.pickLabel.includes("LOW") && roll <= 3) won = true;
+    if (item.pickLabel.includes("HIGH") && roll >= 4) won = true;
+    if (item.pickLabel.includes("LUCKY 6") && roll === 6) won = true;
+    const payout = won ? stake * item.oddVal : 0;
+    return {
+      summary: `Dice Roll: ${roll} → ${won ? `WIN (+${payout.toFixed(2)} ৳)` : "LOSE"}`,
+      payout
+    };
+  }
+
+  if (item.matchType === "coin") {
+    const flip = Math.random() < 0.5 ? "HEADS" : "TAILS";
+    const won = item.pickLabel === flip;
+    const payout = won ? stake * item.oddVal : 0;
+    return {
+      summary: `Coin Flip: ${flip} → ${won ? `WIN (+${payout.toFixed(2)} ৳)` : "LOSE"}`,
+      payout
+    };
+  }
+
+  return {
+    summary: `${item.matchTitle} (${item.pickLabel}) — Demo Slip Placed`,
+    payout: 0
+  };
+}
+
+function placeDemoSlip() {
+  if (!slip.length) {
+    alert("আগে অন্তত একটি ম্যাচ বা গেম সিলেক্ট করুন।");
+    return;
+  }
+
+  const stakeInput = parseFloat(document.getElementById("stake-input").value) || 0;
+  const totalStake = slip.length * stakeInput;
+
+  if (stakeInput < 10) {
+    alert("সর্বনিম্ন ১০ ৳ স্টেক দিতে হবে।");
+    return;
+  }
+
+  if (totalStake > balance) {
+    alert("আপনার ব্যালেন্স পর্যাপ্ত নয়!");
+    return;
+  }
+
+  balance -= totalStake;
+  let totalWon = 0;
+  const notes = [];
+
+  slip.forEach((item) => {
+    const res = evaluateGamePick(item, stakeInput);
+    totalWon += res.payout;
+    notes.push(res.summary);
+  });
+
+  balance += totalWon;
+  document.getElementById("user-balance").textContent = balance.toFixed(2);
+
+  const banner = document.getElementById("game-result-banner");
+  banner.style.display = "block";
+  banner.textContent = `ফলাফল: ${notes.join(" | ")} | নতুন ব্যালেন্স: ${balance.toFixed(2)} ৳`;
+
+  clearSlip();
 }
 
 // Initial Render
