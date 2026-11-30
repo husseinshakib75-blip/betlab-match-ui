@@ -3,64 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Sports & Mini Games Slip</title>
+  <title>Big View Mini Arcade</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="layout">
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="logo-mark">⚡</span>
-        <span class="brand-name">BETLAB LIVE</span>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-box">
+        <span class="brand-logo">🕹️</span>
+        <div>
+          <h1>MINI ARCADE</h1>
+          <span class="mode-tag">VIRTUAL POINTS MODE</span>
+        </div>
       </div>
 
-      <div class="top-meta">
-        <span class="pill live-badge">● LIVE & GAMES</span>
-        <span class="pill">Balance: <strong id="user-balance">500</strong> ৳</span>
+      <div class="top-buttons">
+        <button class="btn-topup" onclick="topUpDemoPoints(500)">+ 500 Points</button>
+        <button class="btn-reset" onclick="resetWallet()">Reset</button>
       </div>
     </header>
 
-    <!-- Main 3-Column Body -->
-    <div class="workspace">
-      <!-- Left Sidebar: Sports & Mini Games -->
-      <aside class="sidebar">
-        <div id="sport-list"></div>
-      </aside>
+    <!-- Big Wallet Banner -->
+    <section class="wallet-banner">
+      <div>
+        <span class="wallet-caption">YOUR VIRTUAL WALLET</span>
+        <div class="wallet-balance" id="balance-display">500.00 Points</div>
+      </div>
 
-      <!-- Center: Live Matches / Mini Games Grid -->
-      <main class="matches-panel">
-        <div class="panel-header">
-          <h2 id="active-title">Football — All Football</h2>
-          <span id="match-count">● 0 Live</span>
+      <div class="wallet-metrics">
+        <div class="metric-box">
+          <span>Top-Ups</span>
+          <strong id="stat-topups">1</strong>
         </div>
-        <div id="game-result-banner" class="result-banner" style="display: none;"></div>
-        <div id="matches-grid" class="matches-grid"></div>
-      </main>
-
-      <!-- Right: Bet Slip -->
-      <aside class="betslip">
-        <div class="betslip-header">
-          <span>🧾 Bet Slip</span>
-          <button class="clear-btn" onclick="clearSlip()">Clear</button>
+        <div class="metric-box">
+          <span>Played</span>
+          <strong id="stat-rounds">0</strong>
         </div>
-
-        <div id="slip-items" class="slip-items"></div>
-
-        <div class="slip-footer">
-          <div class="stake-box">
-            <label for="stake-input">Stake Per Pick (৳)</label>
-            <input type="number" id="stake-input" min="10" max="500" value="20" oninput="renderSlip()" />
-          </div>
-
-          <div class="slip-summary">
-            <span>Total Stake: <strong id="total-stake">0 ৳</strong></span>
-            <span>Est. Return: <strong id="total-return">0 ৳</strong></span>
-          </div>
-          <button class="place-btn" onclick="placeDemoSlip()">Place Bet</button>
+        <div class="metric-box">
+          <span>Wins</span>
+          <strong id="stat-wins">0</strong>
         </div>
-      </aside>
-    </div>
+      </div>
+    </section>
+
+    <!-- Large Game Selector -->
+    <nav class="game-switcher" aria-label="Mini Games">
+      <button id="tab-dice" class="switcher-btn active" onclick="switchGame('dice')">
+        <span class="switcher-icon">🎲</span>
+        <span>Dice Roll</span>
+      </button>
+      <button id="tab-coin" class="switcher-btn" onclick="switchGame('coin')">
+        <span class="switcher-icon">🪙</span>
+        <span>Coin Flip</span>
+      </button>
+      <button id="tab-number" class="switcher-btn" onclick="switchGame('number')">
+        <span class="switcher-icon">🎯</span>
+        <span>Lucky 1–5</span>
+      </button>
+    </nav>
+
+    <!-- Large Game Board -->
+    <main class="game-board" id="game-board"></main>
+
+    <!-- Activity Log -->
+    <section class="log-panel">
+      <div class="log-header">
+        <h2>Recent Activity</h2>
+        <button class="btn-clear" onclick="clearHistory()">Clear</button>
+      </div>
+      <ul id="history-list" class="log-list"></ul>
+    </section>
   </div>
 
   <script src="app.js"></script>
