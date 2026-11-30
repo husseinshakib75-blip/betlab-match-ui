@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BetLab Style Match & Slip UI</title>
+  <title>Live Sports & Mini Games Slip</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,33 +12,29 @@
     <header class="topbar">
       <div class="brand">
         <span class="logo-mark">⚡</span>
-        <span class="brand-name">BETLAB</span>
-      </div>
-
-      <div class="mode-tabs">
-        <button id="tab-live" class="mode-btn active" onclick="setMode('LIVE')">Live</button>
-        <button id="tab-upcoming" class="mode-btn" onclick="setMode('UPCOMING')">Upcoming</button>
+        <span class="brand-name">BETLAB LIVE</span>
       </div>
 
       <div class="top-meta">
-        <span class="pill">American Odds</span>
-        <span class="pill">English</span>
+        <span class="pill live-badge">● LIVE & GAMES</span>
+        <span class="pill">Balance: <strong id="user-balance">500</strong> ৳</span>
       </div>
     </header>
 
     <!-- Main 3-Column Body -->
     <div class="workspace">
-      <!-- Left Sidebar: Sports & Leagues -->
+      <!-- Left Sidebar: Sports & Mini Games -->
       <aside class="sidebar">
         <div id="sport-list"></div>
       </aside>
 
-      <!-- Center: Matches Grid -->
+      <!-- Center: Live Matches / Mini Games Grid -->
       <main class="matches-panel">
         <div class="panel-header">
-          <h2 id="active-title">Football — Live</h2>
-          <span id="match-count">0 matches</span>
+          <h2 id="active-title">Football — All Football</h2>
+          <span id="match-count">● 0 Live</span>
         </div>
+        <div id="game-result-banner" class="result-banner" style="display: none;"></div>
         <div id="matches-grid" class="matches-grid"></div>
       </main>
 
@@ -49,16 +45,17 @@
           <button class="clear-btn" onclick="clearSlip()">Clear</button>
         </div>
 
-        <div class="slip-type-bar">
-          <button class="slip-type active">Single Bet</button>
-        </div>
-
         <div id="slip-items" class="slip-items"></div>
 
         <div class="slip-footer">
+          <div class="stake-box">
+            <label for="stake-input">Stake Per Pick (৳)</label>
+            <input type="number" id="stake-input" min="10" max="500" value="20" oninput="renderSlip()" />
+          </div>
+
           <div class="slip-summary">
-            <span>Singles (<span id="slip-count">0</span>)</span>
-            <span>Stake Per Bet</span>
+            <span>Total Stake: <strong id="total-stake">0 ৳</strong></span>
+            <span>Est. Return: <strong id="total-return">0 ৳</strong></span>
           </div>
           <button class="place-btn" onclick="placeDemoSlip()">Place Bet</button>
         </div>
